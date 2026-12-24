@@ -6,6 +6,12 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. The release notes carry it, and the chat bot posts those lines.
 -->
 
+## [1.0.1] - 2026-12-24
+
+- The draughts board in the living room has eight by eight squares now, and Papa and Grandpa each move their own men.
+
+<!-- tg skip -->
+
 ## [1.0.0] - 2026-12-24
 
 First release, in English and Russian. Android 9 or newer.

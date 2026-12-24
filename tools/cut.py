@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+import board
 from left_plan import CELL, LEFT, place
 from scipy import ndimage
 
@@ -254,6 +255,8 @@ def main():
     names = sys.argv[1:] or [f.stem for f in SHEETS.glob("*.png") if f.stem not in ("family", "elders", "icon", "house_plan")]
     with ProcessPoolExecutor(6) as ex:
         list(ex.map(cut, [[n] for n in names]))
+    if {"grandpa_chess", "left_2"} & set(names):
+        board.main()      # the draughts board is drawn exactly, not painted
     sizes = {f.stem: Image.open(f).size for f in sorted(OUT.glob("*.webp"))}
     (ROOT / "design" / "art.js").write_text("window.ART=" + json.dumps(sizes) + ";\nwindow.FOOT=" + json.dumps(feet()) + ";\nwindow.PANE=" + json.dumps(panes()) + ";\n", encoding="utf-8")
 

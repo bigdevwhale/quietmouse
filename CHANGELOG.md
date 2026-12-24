@@ -1,0 +1,27 @@
+# Changelog
+
+<!--
+Telegram: end each version's section with a hidden block for the StillCraft chat. Start it with a
+line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is fixed), no markdown,
+then close it like any HTML comment. The release notes carry it, and the chat bot posts those lines.
+-->
+
+## [1.0.0] - 2026-12-24
+
+First release, in English and Russian. Android 9 or newer.
+
+- A doll's house of eight places, from the cellar to the attic, and a mouse family that lives in it by your clock.
+- The mice walk about, climb the ladder between the floors, stop to talk, cook, read, mend and go to bed.
+- The weather, sunrise and sunset can be the same as outside your window.
+- Six stories that go on for several days, one chapter for each day you look in. When a story ends, there is a page in the family album.
+- Everything answers a touch with its own sound. There is no music.
+- "Work" keeps you company while you do something of your own, "Breathe" is a quiet 5-4-3-2-1 exercise, "Sleep" puts the lights and the sounds out slowly.
+
+Good to know: the pictures are large, so the app takes a lot of memory and may be slow on weak phones.
+
+<!-- tg
+Тише мыши – домик, в котором живёт семья мышей. Они готовят, читают, мастерят, лазают по лестнице и ложатся спать, и всё это по твоим часам
+За окном у них та же погода, что у тебя
+Истории идут по нескольку дней: каждый день, когда заглядываешь, случается новая глава
+С ними можно поработать, подышать или уснуть. Музыки, очков и уведомлений нет
+-->

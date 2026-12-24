@@ -1,0 +1,19 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+__pycache__/
+# signing
+*.jks
+*.keystore
+.env
+# full-size paintings and raw recordings (hundreds of MB); the cut pictures and sounds are in design/
+/art/
+# built by tools/bundle.py
+/design/quietmouse.html
+# the first sketch with one room
+/design/prototype_v1_room.html
+/design/fonts/google.css

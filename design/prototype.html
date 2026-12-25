@@ -146,6 +146,7 @@ function cast(){const h=hour(),out={};
  if(c&&!c.paused){const w=WORK[c.id];if(out.papa&&out.papa.id==='grandpa_chess'&&w.who!=='kids'){out.papa={room:'room',id:'papa_read'};out.grandpa={room:'pantry',id:'grandpa_jars'}}
   if(w.who==='kids'&&out.papa&&out.papa.id==='grandpa_chess')out.papa={room:'room',id:'papa_read'};
   out[w.who]={room:'room',id:w.pose}}
+ if(out.papa&&out.mama&&out.mama.id==='parents_bed')out.mama={...out.mama,id:'mama_bed'};      // he is up: her bed is drawn without him
  return out}
 const act={};
 const about=()=>{const D=now();return{h:hour(),d:dark(),sky:weather(),wet:weather()==='rain',white:view()==='winter',season:season(),visit:S.visits||0,day:D.getFullYear()+'.'+D.getMonth()+'.'+D.getDate()}};
@@ -170,7 +171,7 @@ const WB={x0:Math.min(...HOUSE.map(r=>r.x)),y0:0,x1:Math.max(...HOUSE.map(r=>r.x
 let here=R_('room'),whole=false;const cam={x:0,y:0,z:1},goal={x:0,y:0,z:1};
 const canv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')]};
 const OUT={x0:-1393,y0:-760,x1:2471,y1:6968};                   // what the painted house covers, see tools/plan.py
-const BIG=canv(W/2,H/2),SMALL=canv(W/6|0,H/6);
+const MIXED=canv(720,720),BIG=canv(W/2,H/2),SMALL=canv(W/6|0,H/6);
 const box=(r,x,y,z)=>{const hw=vw/2/z,hh=vh/2/z;return[W<=hw*2?r.x+W/2:clamp(x,r.x+hw,r.x+W-hw),H<=hh*2?r.y+H/2:clamp(y,r.y+hh,r.y+H-hh)]};
 function visit(id,quiet){const r=R_(id);here=r;whole=false;$('#say').style.bottom='';goal.z=z0;[goal.x,goal.y]=box(r,r.x+(r.home||390),r.y+(vw>vh?1030:H/2),z0);if(!quiet)greet()}
 function greet(){if(slow)return;const who=Object.values(act).filter(a=>a.id&&a.room===here.id);const s=who.length?lineFor(who[0]):EMPTY;clearTimeout(greet.t);greet.t=setTimeout(()=>!ground&&!sleep&&!whole&&say(here.name+'. '+s,3800),350)}
@@ -181,8 +182,12 @@ addEventListener('resize',fit);
 const flick=(t,s)=>.93+.045*Math.sin(t/190+s)+.03*Math.sin(t/83+s*2.7)+.02*Math.sin(t/41+s);
 function sprite(r,n,x,y,h,d,o={}){const i=IMG[n];if(!i)return;const w=i.width/i.height*h,al=o.a??1;let L=0;for(const k in r.lights){const l=r.lights[k];L+=V[LK(r,k)]*(l.p||.9)*falloff(l,x,y-h/2)}L=clamp(L*1.4);
  g.save();g.translate(x,y);if(o.rot)g.rotate(o.rot);if(FLIP[n.replace(/_\d$/,'')]||o.flip)g.scale(-1,1);g.scale(1,o.sy||1);
- const put=(img,a)=>{if(a>.01){g.globalAlpha=al*a;g.drawImage(img,-w/2,-h,w,h)}};
- put(i,1);if(d>.01)put(tint(n,NIGHT),d);put(tint(n,LIT),d*L);g.restore()}
+ const layers=(c,al,...at)=>{const put=(img,a)=>{if(a>.01){c.globalAlpha=al*a;c.drawImage(img,...at)}};put(i,1);if(d>.01)put(tint(n,NIGHT),d);put(tint(n,LIT),d*L)};
+ // half transparent, the day picture would shine through its night copy, and every change of frame would flash: first mix, then fade
+ if(al<.995&&d>.01){const[c,x]=MIXED,iw=i.width,ih=i.height;if(c.width<iw+2||c.height<ih+2){c.width=Math.max(c.width,iw+2);c.height=Math.max(c.height,ih+2)}
+  x.globalAlpha=1;x.clearRect(0,0,iw+2,ih+2);layers(x,1,0,0,iw,ih);g.globalAlpha=al;g.drawImage(c,0,0,iw,ih,-w/2,-h,w,h)}
+ else layers(g,al,-w/2,-h,w,h);
+ g.restore()}
 function shade(x,y,w,a){g.save();g.translate(x,y-4);g.scale(1,.13);const r=g.createRadialGradient(0,0,0,0,0,w/2);r.addColorStop(0,`rgba(40,22,10,${.55*a})`);r.addColorStop(.7,`rgba(40,22,10,${.3*a})`);r.addColorStop(1,'rgba(40,22,10,0)');g.fillStyle=r;g.beginPath();g.arc(0,0,w/2,0,7);g.fill();g.restore()}
 const flakes=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),z:.3+Math.random()*.7,s:Math.random()*7}));
 const motes=Array.from({length:26},()=>({x:Math.random(),y:Math.random(),s:Math.random()*7}));
@@ -543,7 +548,7 @@ function events(){if(document.hidden||(sleep&&sleep.over))return;const n=Date.no
 function foley(id,n){if(sleep||(ground&&ground.only))return;const q=DOES[id];if(q&&q[0].includes(n))setTimeout(()=>snd(q[1],q[2]*.7,(spot(here.id,id)[0]+here.x-cam.x)*cam.z/vw),200)}
 function creak(a,b){if(a===b)return;if(a.id==='street'||b.id==='street')snd('door',.4);else if(b.row!==a.row){snd('floor',.4);setTimeout(()=>snd('floor',.35),380);setTimeout(()=>snd('floor',.3),760)}else paws()}
 function paws(){snd(here.id==='street'?(view()==='winter'?'snow':'grass'):here.row===3?'stone':'floor',.22)}
-const bell=()=>{tone(784,3.5,.07);tone(1175,3,.035,'sine',.02)},chime=n=>tone([392,440,523.3,587.3,659.3][n-1]||523,2,.05);
+const bell=()=>{for(const at of[0,1.6,3.2]){tone(784,3.5,.3,'sine',at);tone(1175,3,.15,'sine',at+.02)}},chime=n=>tone([392,440,523.3,587.3,659.3][n-1]||523,2,.05);
 
 /* the phone's Back: closes the sheet, then steps out to the whole house, then leaves (false) */
 function goBack(){if($('#in')&&$('#in').style.opacity!=='0')return false;if(sheet.classList.contains('on')){close();return true}if(ground){endGround('Ты здесь. Можно никуда не спешить.');return true}if(whole||sleep)return false;dock(false);house();return true}

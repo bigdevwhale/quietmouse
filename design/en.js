@@ -96,6 +96,7 @@ const EN={
 "Бабушка лущит горох. Одного стручка хватит на неделю.":"Grandma is shelling peas. One pod lasts a week.",
 "Бабушка с дедушкой спят.":"Grandma and Grandpa are asleep.",
 "Мама с папой спят.":"Mama and Papa are asleep.",
+"Мама спит.":"Mama is asleep.",
 "Дедушка проверяет варенье.":"Grandpa is checking on the jam.",
 "Дедушка ищет банку с малиной.":"Grandpa is looking for the raspberry jar.",
 "Дедушка подметает у порога.":"Grandpa is sweeping the doorstep.",

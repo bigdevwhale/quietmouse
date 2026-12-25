@@ -37,7 +37,7 @@ const VOICE={mama:'mama',papa:'papa',kids:'kids',grandma:'old',grandpa:'old',pos
 const DOES={papa_read:[[1],'page',.3],kids_book:[[1],'page',.25],mama_knit:[[0,1],'needles',.25],papa_make:[[0,1],'plane',.3],mama_cook:[[0,1],'stir',.25],mama_sew:[[1],'curtain',.12],mama_tea:[[1],'sip',.25],mama_dough:[[0,1,2],'dough',.35],mama_water:[[0,1],'pour',.3],
  mama_berries:[[1],'branch',.2],papa_fire:[[1,2],'logs',.35],papa_shovel:[[0,2],'shovel',.4],kids_dance:[[1,2],'dance',.35],kids_ride:[[0,1],'wagon',.3],kids_paint:[[0,1],'pencil',.25],grandma_tale:[[1],'page',.25],guest_tea:[[1],'pour',.3],grandpa_nap:[[2],'paper',.2],
  grandpa_bird:[[1,2],'sparrow',.25],family_dinner:[[0,2],'plate',.25],grandpa_sweep:[[0,1,2],'broom',.3],grandpa_chess:[[1,3],'draughts',.4],grandpa_jars:[[2],'jar',.25],grandma_peas:[[1],'peas',.3],kids_blocks:[[3],'blocks',.3],kids_snow:[[0,1],'snow',.3],kids_boat:[[0],'splash',.3],
- kids_lessons:[[0],'pencil',.2],mama_wash:[[1],'curtain',.2],post_mail:[[0,2],'paper',.3],papa_paint:[[1],'brushes',.12],kids_bed:[[1],'snore',.12],parents_bed:[[1],'snore',.14],elders_bed:[[1],'snore',.16]};
+ kids_lessons:[[0],'pencil',.2],mama_wash:[[1],'curtain',.2],post_mail:[[0,2],'paper',.3],papa_paint:[[1],'brushes',.12],kids_bed:[[1],'snore',.12],parents_bed:[[1],'snore',.14],mama_bed:[[1],'snore',.12],elders_bed:[[1],'snore',.16]};
 
 /* ---------- places and rhythm of the newer pursuits ---------- */
 const more=(room,o)=>Object.assign(SPOT[room],o);
@@ -126,7 +126,7 @@ const GUEST={
    BODY: the height of a picture as a share of that, from who it is, how they sit and how large the head is drawn. */
 const TALL=y=>400*(1+(y-1250)*.0005);
 const BODY={mama_knit:.92,mama_tea:.86,mama_sew:.97,mama_cook:.97,mama_dough:.97,mama_water:.97,mama_wash:.97,mama_berries:.97,
- papa_read:.9,papa_make:.86,papa_paint:1,papa_fire:.73,papa_accordion:.87,papa_shovel:1,parents_bed:.72,
+ papa_read:.9,papa_make:.86,papa_paint:1,papa_fire:.73,papa_accordion:.87,papa_shovel:1,parents_bed:.72,mama_bed:.72,
  grandma_peas:.8,grandma_spin:.82,grandma_tale:.81,guest_tea:.83,grandpa_nap:.8,grandpa_jars:.95,grandpa_sweep:.95,grandpa_bird:.78,grandpa_chess:.84,elders_bed:.66,
  kids_dance:.66,kids_snow:.66,kids_ride:.63,kids_blocks:.6,kids_paint:.54,kids_lessons:.57,kids_boat:.56,kids_book:.42,kids_bed:.53,family_dinner:.75,post_mail:.95};
 for(const r in SPOT)for(const k in SPOT[r])if(BODY[k])SPOT[r][k][2]=Math.round(BODY[k]*TALL(SPOT[r][k][1]));

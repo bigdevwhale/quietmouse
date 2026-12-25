@@ -12,6 +12,7 @@ import numpy as np
 from PIL import Image
 
 import board
+import mama_bed
 from left_plan import CELL, LEFT, place
 from scipy import ndimage
 
@@ -257,6 +258,8 @@ def main():
         list(ex.map(cut, [[n] for n in names]))
     if {"grandpa_chess", "left_2"} & set(names):
         board.main()      # the draughts board is drawn exactly, not painted
+    if {"parents_bed", "mama_bed"} & set(names):
+        mama_bed.main()   # Mama alone, put together from the frames of the two
     sizes = {f.stem: Image.open(f).size for f in sorted(OUT.glob("*.webp"))}
     (ROOT / "design" / "art.js").write_text("window.ART=" + json.dumps(sizes) + ";\nwindow.FOOT=" + json.dumps(feet()) + ";\nwindow.PANE=" + json.dumps(panes()) + ";\n", encoding="utf-8")
 

@@ -6,6 +6,18 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. The release notes carry it, and the chat bot posts those lines.
 -->
 
+## [1.0.2] - 2026-12-25
+
+- The mice no longer flash at night when they breathe or change their pose.
+- When Papa sits up at night with his book, Mama sleeps in the bed alone.
+- "Work" ends with three clear strokes of the bell instead of one faint one.
+
+<!-- tg
+Мышки больше не мигают по ночам
+Когда папе не спится и он сидит в гостиной, в кроватке спит одна мама
+В конце дела звучат три ясных сигнала
+-->
+
 ## [1.0.1] - 2026-12-24
 
 - The draughts board in the living room has eight by eight squares now, and Papa and Grandpa each move their own men.

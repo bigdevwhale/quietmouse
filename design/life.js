@@ -61,7 +61,7 @@ Object.assign(SAY,{mama_dough:['Мама месит тесто. Пирог бу�
 /* ---------- the day never repeats itself: every five minutes, and every visit, somebody does something else ---------- */
 const ALSO={ // room, what, from, to, only if
  mama:[['kitchen','mama_dough',7.5,18],['bedroom','mama_water',8,19],['street','mama_berries',9,19,o=>!o.wet&&o.d<.4&&!o.white&&/summer|autumn/.test(o.season)],['room','mama_knit',9,22],['room','mama_tea',7,22.5],['attic','mama_wash',9,18,o=>!o.wet],['kitchen','mama_cook',7,20]],
- papa:[['room','papa_fire',6.5,23],['street','papa_shovel',8,18,o=>o.white],['workshop','papa_make',8,19],['attic','papa_paint',9,19],['room','papa_read',6.5,23],['pantry','papa_make',9,18]],
+ papa:[['room','papa_fire',6.5,23],['street','papa_shovel',8,18,o=>o.white],['workshop','papa_make',8,19],['attic','papa_paint',9,19],['room','papa_read',6.5,23]],
  kids:[['room','kids_dance',8,20.5],['nursery','kids_dance',8,20.5],['nursery','kids_ride',8,20.5],['street','kids_ride',10,19,o=>!o.wet&&o.d<.5],['nursery','kids_paint',8,20.5],['room','kids_paint',8,20.5],['kitchen','kids_paint',8,20],['attic','kids_paint',10,18],['nursery','kids_blocks',8,20.5],['room','kids_book',8,21],['street','kids_out',10,19,o=>!o.wet&&o.d<.5]],
  grandma:[['kitchen','guest_tea',11,18],['room','guest_tea',14,18],['attic','grandma_spin',7,21.5],['kitchen','grandma_peas',7,20]],
  grandpa:[['room','grandpa_nap',13,19],['attic','grandpa_nap',10,18],['street','grandpa_bird',9,18,o=>!o.wet&&o.d<.5],['street','grandpa_sweep',8,18,o=>!o.wet&&o.d<.6],['pantry','grandpa_jars',7,19.4]]};

@@ -523,12 +523,11 @@ function sound(){if(A){A.resume();return}A=new(window.AudioContext||window.webki
  setInterval(events,60)}
 const vol=(v,s)=>{if(A){M.gain.cancelScheduledValues(A.currentTime);M.gain.setTargetAtTime(v*.9,A.currentTime,s/3)}};
 function tone(f,len,v0,ty='sine',at=0,att=.01,to){if(!A||A.state!=='running')return;const t=A.currentTime+at,o=A.createOscillator(),v=A.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+len);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(v0,t+att);v.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(v);v.connect(M);o.start(t);o.stop(t+len+.05)}
-function tick(f,v){if(!A||A.state!=='running')return;tone(f,.03,v,'square',0,.001,f*.6)}
 const only=k=>!ground||!ground.only||ground.only.includes(k);
 const doing=id=>{let v=0;for(const k in act){const a=act[k];if(!a||!a.id||a.id.split(':')[0]!==id)continue;const r=R_(a.room);v=Math.max(v,r===here?1:Math.abs(r.col-here.col)<=1&&Math.abs(r.row-here.row)<=1?.22:.05)}return v};
 function mixer(){if(!A)return;const t=A.currentTime,w=weather(),se=(k,v)=>N[k].gain.setTargetAtTime(v,t,.6),o=only('out')?1:0,id=here.id,d=dark(),white=view()==='winter';
  const q=id==='street'?1.7:id==='attic'?1.15:id==='workshop'||id==='pantry'?.22:.55+.9*open;let fire=0;for(const k in here.lights){const l=here.lights[k];if(l.kind==='fire')fire=Math.max(fire,V[LK(here,k)]*(l.loud||1))}
- if(whole)fire=.25;se('fire',fire*.9*(only('fire')?1:0));se('rain',(w==='rain'?.16*(.4+.6*force()):0)*q*o);const gust=.6+.4*Math.sin(performance.now()/4300)*Math.sin(performance.now()/7100);
+ if(whole)fire=.25;se('fire',fire*.45*(only('fire')?1:0));se('rain',(w==='rain'?.16*(.4+.6*force()):0)*q*o);const gust=.6+.4*Math.sin(performance.now()/4300)*Math.sin(performance.now()/7100);
  se('wind',id==='street'&&!whole?(w==='snow'?.07:w==='rain'?.05:.025)*gust*o:0);  // never indoors: a hollow wind in a quiet room is eerie
  const calm=ground&&ground.only?0:1,warm=!white&&season()!=='winter'&&/clear|cloud/.test(w);
  se('garden',warm&&d<.6?.3*q*(1-d)*calm:0);se('night',warm&&season()==='summer'&&d>.6?.1*q*calm:0);
@@ -537,7 +536,7 @@ function mixer(){if(!A)return;const t=A.currentTime,w=weather(),se=(k,v)=>N[k].g
  const m=sleep?0:calm;se('wheel',doing('grandma_spin')*.22*m);}
 let bolt=0,sec=-1,owl=0,rare=0;
 function events(){if(document.hidden||(sleep&&sleep.over))return;const n=Date.now(),s=Math.floor(n/1000),o=only('out')&&!(ground&&ground.only),q=here.id==='street'?1:here.id==='attic'?.8:here.row===3?.15:.35+.5*open,d=dark();
- if(s!==sec){sec=s;if(S.tick&&only('clock')&&here.id==='room')tick(s%2?2300:1900,.012)}
+ if(s!==sec){sec=s;if(S.tick&&only('clock')&&here.id==='room')snd('tick',.16,-.3)}
  if(o&&storm()&&n>bolt){if(bolt){flash=1;setTimeout(()=>snd('thunder',.7*q+.2,0),1200+Math.random()*2800)}bolt=n+2e4+Math.random()*4e4}
  if(o&&d>.8&&n>owl){if(owl)snd('owl',.35*q,.3);owl=n+4e4+Math.random()*8e4}
  if(o&&!sleep&&n>rare){if(rare){if(d>.5&&here.row<3&&here.id!=='street'){snd('purr',.4,-.4);say('За стеной мурлычет кошка. Она про нас не знает.',5000)}else if(d<.5&&here.id!=='pantry')snd('sparrow',.25*q,.4)}rare=n+2e5+Math.random()*2e5}

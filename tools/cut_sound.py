@@ -100,9 +100,23 @@ def one(name):
     return name, len(parts), [round(len(p) / 48000, 1) for p in parts]
 
 
+# single clicks of the wound watch are the ticking of the clock: seconds in watch.wav
+TICK = (1.352, 5.432)
+
+
+def tick():
+    x = sosfilt(butter(2, 5000, fs=48000, output="sos"), load(IN / "watch.wav"))
+    for i, at in enumerate(TICK):
+        p = ends(x[int((at - .012) * 48000):int((at + .11) * 48000)].copy(), .004, .06)
+        p *= .3 / np.abs(p).max()
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", "48000", "-ac", "1", "-i", "-", "-c:a", "libopus", "-b:a", "56k", str(OUT / f"tick_{i}.ogg")], input=p.astype(np.float32).tobytes(), check=True)
+    return "tick", len(TICK), []
+
+
 if __name__ == "__main__":
     with ThreadPoolExecutor(6) as ex:
         R = list(ex.map(one, [n for n in JOBS if (IN / f"{n}.wav").exists() and n not in DROP]))
+    R.append(tick())
     (ROOT / "design/snd.js").write_text("window.SND=" + json.dumps({n: k for n, k, _ in R if k}) + ";\n", encoding="utf-8")
     for r in R:
         print(*r)

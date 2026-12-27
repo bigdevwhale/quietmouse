@@ -6,6 +6,21 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. The release notes carry it, and the chat bot posts those lines.
 -->
 
+## [1.0.3] - 2026-12-27
+
+- The boy no longer has a third ear when the children build a snow mouse.
+- The cat in the drawing on the nursery wall has one tail.
+- On the ladder the raised foot of Mama, Papa and the children points the right way.
+- Papa planes only where he has his boards, no longer in the pantry.
+- The clock ticks like a real pocket watch, and the fire crackles half as loud.
+
+<!-- tg
+У мышонка на улице снова два уха, а у кошки на картине один хвост
+На лестнице пятки у всех смотрят куда надо
+Папа больше не строгает в кладовой без дощечек
+Часы тикают как настоящие, камин трещит вдвое тише
+-->
+
 ## [1.0.2] - 2026-12-25
 
 - The mice no longer flash at night when they breathe or change their pose.
